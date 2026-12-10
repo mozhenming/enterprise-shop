@@ -23,6 +23,8 @@ setup_logging()
 
 
 def create_app() -> FastAPI:
+    # 生产缺密钥就地在装配阶段炸掉：绝不带开发密钥起来（fail fast）
+    _ = settings.resolved_secret
     app = FastAPI(
         title=settings.app_name,
         version=settings.version,
