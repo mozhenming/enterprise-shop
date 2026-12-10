@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星辰商城 · 企业版</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="bar">
+    <div class="brand">
+      <span class="logo">星辰商城</span>
+      <span class="badge">企业版 v2</span>
+    </div>
+    <form class="search" id="search-form" onsubmit="return false;">
+      <input id="q" type="search" placeholder="搜索商品，例如：键盘 / 显示器 / 背包" autocomplete="off">
+      <button id="search-btn" class="btn" type="button"><span class="ico" data-icon="search"></span>搜索</button>
+    </form>
+    <nav class="nav">
+      <button class="btn ghost" id="orders-btn" type="button"><span class="ico" data-icon="package"></span>我的订单</button>
+      <button class="btn ghost" id="cart-btn" type="button"><span class="ico" data-icon="cart"></span>购物车 <span id="cart-count" class="pill">0</span></button>
+      <button class="btn primary" id="auth-btn" type="button"><span class="ico" data-icon="user"></span>登录 / 注册</button>
+      <span id="user-chip" class="chip" hidden></span>
+      <button class="btn ghost" id="logout-btn" type="button" hidden><span class="ico" data-icon="logout"></span>退出登录</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="toolbar">
+    <div class="cats" id="cats"></div>
+    <div class="meta" id="list-meta">加载中…</div>
+  </section>
+
+  <section class="grid" id="grid"></section>
+  <div class="pager">
+    <button class="btn ghost" id="prev-page" type="button">上一页</button>
+    <span id="page-info" class="meta">第 1 页</span>
+    <button class="btn ghost" id="next-page" type="button">下一页</button>
+  </div>
+</main>
+
+<!-- 商品详情 -->
+<div class="modal" id="pd-modal">
+  <div class="box wide">
+    <button class="x" type="button" data-close="pd-modal">×</button>
+    <h2 id="pd-title">商品</h2>
+    <p class="sub" id="pd-sub"></p>
+    <div class="price-row">单价 <b id="pd-price">¥0.00</b> <span class="meta" id="pd-stock"></span></div>
+    <label class="f">规格</label>
+    <select id="sku-list"></select>
+    <label class="f">数量</label>
+    <input id="pd-qty" type="number" min="1" max="99" value="1">
+    <div class="actions">
+      <button class="btn primary" id="btn-add-cart" type="button"><span class="ico" data-icon="cart"></span>加入购物车</button>
+      <button class="btn ghost" type="button" data-close="pd-modal">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 登录 / 注册 -->
+<div class="modal" id="auth-modal">
+  <div class="box">
+    <button class="x" type="button" data-close="auth-modal">×</button>
+    <div class="tabs">
+      <button class="tab on" id="tab-login" type="button">登录</button>
+      <button class="tab" id="tab-reg" type="button">注册</button>
+    </div>
+    <label class="f">用户名</label>
+    <input id="f-user" type="text" autocomplete="username" placeholder="3-32 位">
+    <label class="f" id="f-email-wrap" hidden>邮箱</label>
+    <input id="f-email" type="email" autocomplete="email" placeholder="a@b.com" hidden>
+    <label class="f">密码</label>
+    <input id="f-pass" type="password" autocomplete="current-password" placeholder="6 位以上">
+    <p class="msg" id="auth-msg"></p>
+    <div class="actions">
+      <button class="btn primary" id="auth-submit" type="button">登 录</button>
+      <button class="btn ghost" type="button" data-close="auth-modal">取消</button>
+    </div>
+    <p class="tip">演示账号：demo / demo123（可直接用，也可自己注册）</p>
+  </div>
+</div>
+
+<!-- 购物车 -->
+<div class="modal" id="cart-modal">
+  <div class="box wide">
+    <button class="x" type="button" data-close="cart-modal">×</button>
+    <h2>购物车</h2>
+    <div id="cart-list" class="list"></div>
+    <div class="total">合计 <b id="cart-total">¥0.00</b></div>
+    <div class="actions">
+      <button class="btn primary" id="btn-checkout" type="button"><span class="ico" data-icon="arrow"></span>去结算</button>
+      <button class="btn ghost" type="button" data-close="cart-modal">继续逛</button>
+    </div>
+  </div>
+</div>
+
+<!-- 结算 -->
+<div class="modal" id="checkout-modal">
+  <div class="box">
+    <button class="x" type="button" data-close="checkout-modal">×</button>
+    <h2>确认订单</h2>
+    <label class="f">收货地址</label>
+    <select id="addr-list"></select>
+    <button class="btn ghost" id="add-address-btn" type="button" style="margin-top:6px"><span class="ico" data-icon="plus"></span>添加示例地址</button>
+    <label class="f">备注（可选）</label>
+    <input id="remark" type="text" maxlength="120" placeholder="例如：工作日送货">
+    <div class="total">应付 <b id="checkout-total">¥0.00</b></div>
+    <p class="msg" id="checkout-msg"></p>
+    <div class="actions">
+      <button class="btn primary" id="btn-place-order" type="button"><span class="ico" data-icon="check"></span>提交订单</button>
+      <button class="btn ghost" type="button" data-close="checkout-modal">取消</button>
+    </div>
+  </div>
+</div>
+
+<!-- 我的订单 -->
+<div class="modal" id="orders-modal">
+  <div class="box wide">
+    <button class="x" type="button" data-close="orders-modal">×</button>
+    <h2>我的订单</h2>
+    <div id="order-list" class="list"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/icons.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>
