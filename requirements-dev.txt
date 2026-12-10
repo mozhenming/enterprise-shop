@@ -1,0 +1,7 @@
+# 运行期依赖
+-r requirements.txt
+# 测试与自测
+pytest==8.4.2
+httpx==0.27.2
+# 界面冒烟（scripts/ui_check.py）需要 Playwright + Chrome
+playwright>=1.40
