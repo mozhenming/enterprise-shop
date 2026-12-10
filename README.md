@@ -107,6 +107,8 @@ docker compose up -d --build
 - 健康检查：容器内 `GET /healthz`（裸 JSON，不进信封，给编排用）。
 
 > 说明：本项目提交时**未在本机实机构建镜像**（开发机无 Docker），Dockerfile 按官方 slim 镜像编写并做了非 root 运行；首次构建请以 `docker build` 输出为准。
+>
+> 已实机验证的部分：新建干净 venv → `pip install -r requirements.txt` → 用空库冷启动 → 对 8701 实例跑 `scripts/selftest.py`，**59/59 通过**（种子自动灌入）。
 
 ---
 

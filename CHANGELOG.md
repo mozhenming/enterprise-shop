@@ -19,4 +19,5 @@
 
 ### 说明
 - 开发机无 Docker，镜像未实机构建；Dockerfile 按官方 slim 镜像 + 非 root 编写。
+- 干净 venv（仅 `pip install -r requirements.txt`）冷启动空库，`selftest` 59/59 通过。
 - 数据库为单文件 SQLite，schema 升级由 `app/db/init_db.py` 的补列守卫兜底。
